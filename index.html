@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baterfly E-commerce Mockup Rapi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS YANG SUDAH DIRAPIKAN */
+        :root {
+            --primary-color: #f7a9a9; /* Warna pink lembut */
+            --dark-text: #333;
+            --light-text: #fff;
+            --discount-bg: #8c00ff; /* Ungu gelap untuk diskon */
+            --old-price-color: #888;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: var(--dark-text);
+            max-width: 500px; /* Batasan lebar untuk simulasi HP */
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* HEADER & SEARCH */
+        .header {
+            padding: 10px 15px;
+            background-color: var(--light-text);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem; /* Ukuran logo yang lebih besar */
+            margin: 0;
+            color: var(--primary-color); /* Ubah warna agar lebih menonjol */
+            font-weight: 700;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background-color: #eee;
+            border-radius: 25px;
+            padding: 5px 15px;
+        }
+
+        .search-bar input {
+            flex-grow: 1;
+            border: none;
+            background: transparent;
+            outline: none;
+            padding: 5px 0;
+            font-size: 1rem;
+        }
+
+        .search-bar .icon {
+            font-size: 1.2rem;
+            color: var(--old-price-color);
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            padding: 15px;
+            padding-bottom: 70px;
+        }
+
+        /* SECTION DISKON BARU */
+        .section-header {
+            margin: 15px 0 10px 0;
+            display: inline-block;
+            background-color: var(--discount-bg);
+            color: var(--light-text);
+            padding: 5px 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            clip-path: polygon(0 0, 100% 0, 95% 100%, 5% 100%);
+        }
+
+        .discount-banner {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            padding: 10px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-align: center;
+            border-radius: 8px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-new {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px; /* Tambah gap */
+            padding: 10px; /* Tambah padding */
+        }
+
+        .product-item {
+            position: relative;
+            text-align: center;
+            z-index: 1;
+            padding-bottom: 30px; /* Ruang untuk harga */
+        }
+
+        .product-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 50%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border: 3px solid var(--light-text);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Posisi produk baru disesuaikan agar lebih rapi */
+        .product-new .item-3 { 
+            grid-area: 2 / 1 / 3 / 2; 
+            margin-top: -30px; /* Kurangi pergeseran ke atas */
+        }
+
+        /* HARGA PRODUK BARU: Dibuat relatif agar di bawah gambar */
+        .price-info {
+            position: relative; /* Ganti dari absolute ke relative */
+            bottom: auto;
+            right: auto;
+            text-align: center;
+            line-height: 1.2;
+            z-index: 5;
+            background: none;
+            padding: 5px 0 0 0;
+            box-shadow: none;
+        }
+        
+        .price-line-through {
+            text-decoration: line-through;
+            font-size: 0.9rem;
+            color: var(--old-price-color);
+            font-weight: 400;
+            display: block;
+        }
+        .price-new-value {
+            font-size: 1.2rem;
+            color: var(--dark-text); 
+            font-weight: 700;
+            display: block;
+        }
+
+        /* STICKER DISKON */
+        .discount-sticker {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: var(--discount-bg);
+            color: var(--light-text);
+            font-weight: 700;
+            padding: 3px;
+            font-size: 0.8rem;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(-10deg);
+            z-index: 10;
+            border: 2px solid var(--light-text);
+        }
+        .product-new .item-2 .discount-sticker {
+            left: auto;
+            right: 0;
+            transform: rotate(10deg);
+        }
+        .product-new .item-3 .discount-sticker {
+            top: auto;
+            bottom: 30px;
+            left: 0;
+            transform: rotate(-5deg);
+        }
+
+        /* SECTION PRODUK LAMA (BANNER) */
+        .old-product-banner {
+            position: relative;
+            margin: 30px 0 10px 0;
+            text-align: center;
+        }
+
+        .old-product-banner img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .old-product-label {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            padding: 5px 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            clip-path: polygon(0 0, 100% 0, 95% 100%, 5% 100%);
+        }
+
+        .old-product-discount {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: #ffeb3b; /* Kuning yang lebih soft */
+            color: var(--dark-text);
+            padding: 5px 10px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            transform: rotate(-5deg);
+        }
+
+        /* SECTION PRODUK LAMA (GRID) */
+        .product-old-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .product-old-item {
+            position: relative;
+            background-color: var(--light-text);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            padding-bottom: 5px;
+        }
+
+        .product-old-item img {
+            width: 100%;
+            height: 120px; /* Dibuat lebih pendek agar proporsional */
+            object-fit: cover;
+            display: block;
+        }
+
+        .old-item-price {
+            text-align: center;
+            margin-top: 5px;
+            line-height: 1.3;
+        }
+
+        .old-item-price .old-price {
+            font-size: 0.7rem;
+            color: var(--old-price-color);
+            text-decoration: line-through;
+            display: block;
+        }
+
+        .old-item-price .new-price {
+            font-size: 1rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            display: block;
+        }
+
+        .old-discount-sticker {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background-color: var(--discount-bg);
+            color: var(--light-text);
+            font-weight: 700;
+            padding: 2px 6px;
+            font-size: 0.7rem;
+            border-radius: 3px;
+            z-index: 10;
+            /* Hapus semua transform yang tidak teratur */
+            clip-path: none;
+            transform: none;
+        }
+
+
+        /* FOOTER NAVIGASI */
+        .footer-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 500px;
+            background-color: var(--light-text);
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-around;
+            padding: 5px 0;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--old-price-color);
+            font-size: 0.7rem;
+            padding: 5px;
+        }
+
+        .nav-item.active {
+            color: var(--primary-color);
+        }
+
+        .nav-item .icon {
+            font-size: 1.5rem;
+            margin-bottom: 2px;
+        }
+
+        .nav-item-center {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-top: -15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ICON E-COMMERCE */
+        .icon-search::before { content: "🔍"; }
+        .icon-mic::before { content: "🎙️"; }
+        .icon-home::before { content: "🏠"; }
+        .icon-cart::before { content: "🛒"; }
+        .icon-orders::before { content: "📦"; }
+        .icon-chat::before { content: "💬"; }
+        .icon-profile::before { content: "👤"; }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">
+             <h1>BATERFLY</h1>
+        </div>
+        <div class="search-bar">
+            <span class="icon icon-search"></span>
+            <input type="text" placeholder="Cari produk atau toko...">
+            <span class="icon icon-mic"></span>
+        </div>
+    </div>
+
+    <div class="main-content">
+
+        <div class="discount-banner">PROMO BESAR! DISKON HINGGA 50%</div>
+        <div class="section-header">✨ PRODUK BARU - 30% OFF</div>
+
+        <div class="product-new">
+            <div class="product-item item-1">
+                <span class="discount-sticker">30%</span>
+                <img src="https://i.ibb.co/3WqPz55/product-new-1.jpg" alt="Dress Pink Bunga">
+                <div class="price-info">
+                    <span class="price-line-through">Rp 280.000</span>
+                    <span class="price-new-value">Rp 196.000</span>
+                </div>
+            </div>
+
+            <div class="product-item item-2">
+                <span class="discount-sticker">30%</span>
+                <img src="https://i.ibb.co/7kt81Rz/product-new-2.jpg" alt="Dress Putih Floral">
+                <div class="price-info">
+                    <span class="price-line-through">Rp 440.000</span>
+                    <span class="price-new-value">Rp 308.000</span>
+                </div>
+            </div>
+
+            <div class="product-item item-3">
+                <span class="discount-sticker">30%</span>
+                <img src="https://i.ibb.co/jR0Hh17/product-new-3.jpg" alt="Jumpsuit Putih Kuda">
+                <div class="price-info">
+                    <span class="price-line-through">Rp 550.000</span>
+                    <span class="price-new-value">Rp 385.000</span>
+                </div>
+            </div>
+            
+        </div>
+
+        <div class="old-product-banner">
+            <div class="old-product-discount">50% OFF</div>
+            <img src="https://i.ibb.co/3rW5LgX/product-old-banner.jpg" alt="Model Produk Lama">
+            <div class="old-product-label">🛍️ PRODUK LAMA - CUCI GUDANG</div>
+        </div>
+
+        <div class="product-old-grid">
+            <div class="product-old-item">
+                <span class="old-discount-sticker">50% OFF</span>
+                <img src="https://i.ibb.co/jJ4k80s/product-old-1.jpg" alt="Dress Coklat Sulaman">
+                <div class="old-item-price">
+                    <span class="old-price">Rp 250.000</span>
+                    <span class="new-price">Rp 125.000</span>
+                </div>
+            </div>
+            <div class="product-old-item">
+                <span class="old-discount-sticker">50% OFF</span>
+                <img src="https://i.ibb.co/k2V3q2b/product-old-2.jpg" alt="Dress Pink Kerah">
+                <div class="old-item-price">
+                    <span class="old-price">Rp 500.000</span>
+                    <span class="new-price">Rp 250.000</span>
+                </div>
+            </div>
+            <div class="product-old-item">
+                <span class="old-discount-sticker">50% OFF</span>
+                <img src="https://i.ibb.co/D8G3R0y/product-old-3.jpg" alt="Dress Pink overall">
+                <div class="old-item-price">
+                    <span class="old-price">Rp 390.000</span>
+                    <span class="new-price">Rp 195.000</span>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <div class="footer-nav">
+        <div class="nav-item active">
+            <span class="icon icon-home"></span>
+            <span>Beranda</span>
+        </div>
+        <div class="nav-item">
+            <span class="icon icon-orders"></span>
+            <span>Pesanan</span>
+        </div>
+        <div class="nav-item">
+            <div class="nav-item-center icon-cart"></div>
+            <span>Keranjang</span>
+        </div>
+        <div class="nav-item">
+            <span class="icon icon-chat"></span>
+            <span>Pesan</span>
+        </div>
+        <div class="nav-item">
+            <span class="icon icon-profile"></span>
+            <span>Akun</span>
+        </div>
+    </div>
+
+</body>
+</html>
